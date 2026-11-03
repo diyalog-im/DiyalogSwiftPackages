@@ -10,6 +10,10 @@ let package = Package(
         .library(
             name: "DiyalogSwiftPackages",
             targets: ["DiyalogSwiftPackages","DiyalogEngine","j2objc","WebRTC","opus"]),
+        // Same as above without WebRTC, for apps that bring their own WebRTC.framework.
+        .library(
+            name: "DiyalogSwiftPackagesWithoutWebRTC",
+            targets: ["DiyalogSwiftPackages","DiyalogEngine","j2objc","opus"]),
     ],
     dependencies: [
         // Dependencies declare other packages that this package depends on.
