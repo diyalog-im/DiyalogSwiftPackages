@@ -46,7 +46,7 @@ let package = Package(
         .binaryTarget(
             name: "opus",
             url: "https://diyalog.im/releases/opus/1.4/opus.zip",
-            checksum: "dcc77a8163b84bb1d4d8504ec4e3a6348168bdd04e76a24e9867d53f4ab77331"
+            checksum: "0e229a4fbd2d78998cffe610f7cafbcfdfd43e601391482ab9bb8c9726b45a34"
         )
     ]
 )
