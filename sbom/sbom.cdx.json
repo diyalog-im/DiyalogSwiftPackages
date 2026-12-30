@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:d4b00e22-abe0-4635-b7bf-b3862ea3dd36",
+  "serialNumber": "urn:uuid:1ab109b2-91cb-41be-8c64-86eb241cd63f",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-29T09:01:25Z",
+    "timestamp": "2026-12-30T13:13:15Z",
     "tools": {
       "components": [
         {
@@ -20,8 +20,8 @@
       "bom-ref": "1-DiyalogSwiftPackages",
       "type": "application",
       "name": "DiyalogSwiftPackages",
-      "purl": "pkg:swift/github.com/diyalog-im/DiyalogSwiftPackages@5.16.0",
-      "version": "5.16.0"
+      "purl": "pkg:swift/github.com/diyalog-im/DiyalogSwiftPackages@5.16.0-without-webrtc",
+      "version": "5.16.0-without-webrtc"
     }
   },
   "components": [
@@ -30,7 +30,7 @@
       "type": "library",
       "name": "DiyalogEngine",
       "version": "5.16.0",
-      "description": "Diyalog iOS SDK, distributed as a prebuilt binary XCFramework (SPM binaryTarget). Contains j2objc and opus.",
+      "description": "Diyalog iOS SDK, distributed as a prebuilt binary XCFramework (SPM binaryTarget). Contains j2objc and opus. Requires WebRTC (built with 156.8078.0), supplied by the host app and not included in this package.",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -66,37 +66,6 @@
       ]
     },
     {
-      "bom-ref": "4-WebRTC@156.8078.0",
-      "type": "library",
-      "name": "WebRTC",
-      "version": "156.8078.0",
-      "description": "WebRTC M156 media engine, built from the official source (branch-heads/8078) and distributed as a prebuilt binary XCFramework (SPM binaryTarget).",
-      "hashes": [
-        {
-          "alg": "SHA-256",
-          "content": "e6accfd4f62cb9f031dc2399b390dce6a30f977120a18bbe7c055391437eeb4f"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause"
-          }
-        }
-      ],
-      "purl": "pkg:generic/WebRTC@156.8078.0?download_url=https://diyalog.im/releases/WebRTC/156.8078.0/WebRTC.zip",
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://diyalog.im/releases/WebRTC/156.8078.0/WebRTC.zip"
-        },
-        {
-          "type": "vcs",
-          "url": "https://webrtc.googlesource.com/src"
-        }
-      ]
-    },
-    {
       "bom-ref": "5-opus@1.6.1",
       "type": "library",
       "name": "opus",
@@ -122,23 +91,18 @@
     {
       "ref": "1-DiyalogSwiftPackages",
       "dependsOn": [
-        "2-DiyalogEngine@5.16.0",
-        "4-WebRTC@156.8078.0"
+        "2-DiyalogEngine@5.16.0"
       ]
     },
     {
       "ref": "2-DiyalogEngine@5.16.0",
       "dependsOn": [
         "3-j2objc@2.0.0",
-        "4-WebRTC@156.8078.0",
         "5-opus@1.6.1"
       ]
     },
     {
       "ref": "3-j2objc@2.0.0"
-    },
-    {
-      "ref": "4-WebRTC@156.8078.0"
     },
     {
       "ref": "5-opus@1.6.1"
